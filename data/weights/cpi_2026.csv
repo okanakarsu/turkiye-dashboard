@@ -1,0 +1,175 @@
+code,name,weight
+01111,"Tahıllar",0.4673
+01112,"Tahıl unları",0.3604
+01113,"Ekmek ve unlu mamuller",3.3873
+01114,"Kahvaltılık tahıl ürünleri",0.0284
+01115,"Makarna, erişte, kuskus ve benzeri makarna ürünleri",0.2070
+01122,"Et, taze, soğutulmuş veya dondurulmuş",3.6716
+01123,"Et, kurutulmuş, tuzlanmış, salamura edilmiş veya tütsülenmiş",0.6113
+01124,"Kesilmiş hayvanların sakatat ve diğer parçaları (taze, soğutulmuş veya dondurulmuş, kurutulmuş, tuzlanmış, salamura edilmiş veya tütsülenmiş)",0.0832
+01125,"Kesilmiş hayvanların et, sakatat ve diğer parçalarından yemeye hazır hale getirilmiş ürünler",0.2422
+01131,"Balıklar, canlı, taze, soğutulmuş veya dondurulmuş",0.3408
+01133,"Konserve edilmiş veya işlenmiş balık ürünleri",0.0369
+01141,"Çiğ ve tam yağlı süt",0.5202
+01142,"Yağı alınmış süt",0.0557
+01143,"Diğer sütler ve krema",0.0531
+01145,"Peynir",1.4972
+01146,"Yoğurt ve benzeri ürünler",0.4911
+01147,"Süt bazlı tatlı ve içecekler",0.0579
+01148,"Yumurtalar",0.6006
+01151,"Bitkisel sıvı yağlar",0.9962
+01152,"Tereyağı ve sütten elde edilen diğer yağlar",0.3332
+01153,"Margarin",0.0726
+01161,"Hurma, incir ve tropikal meyveler, taze",0.2413
+01162,"Turunçgiller, taze",0.2696
+01163,"Sert çekirdekli ve yumuşak çekirdekli meyveler, taze",0.5059
+01164,"Üzümsü meyveler, taze",0.0561
+01165,"Diğer meyveler, taze",0.3618
+01167,"Kurutulmuş ve dehidre meyveler",0.1112
+01168,"Sert kabuklu meyveler, kabuklu veya kabuksuz",0.7465
+01171,"Yeşil yapraklı veya saplı sebzeler, taze veya soğutulmuş",0.2157
+01172,"Meyvesi yenen sebzeler, taze veya soğutulmuş (domates, biber, salatalık, kabak vb.)",1.3306
+01173,"Yeşil baklagil sebzeleri, taze veya soğutulmuş",0.1487
+01174,"Diğer sebzeler, taze veya soğutulmuş (soğan, sarımsak, havuç, mantar, zeytin vb.)",0.7404
+01175,"Yumrulu sebzeler",0.3519
+01176,"Kuru baklagiller",0.2172
+01179,"Konserve edilmiş veya işlenmiş sebze içerikli ürünler (salça, turşu, zeytin vb.)",0.4388
+01181,"Şeker",0.3545
+01183,"Reçel, meyve jöleleri, marmelat, meyve püreleri ve ezmeleri, bal",0.2877
+01184,"Sert kabuklu meyve püresi, meyve ezmesi ve macunu",0.0642
+01185,"Çikolata, kakao, kakao bazlı gıda ürünleri",0.3508
+01186,"Buz, dondurma ve buzlu şerbet (sorbe)",0.2133
+01189,"Başka yerde sınıflandırılmamış tatlılar ve diğer şekerlemeler",0.2549
+01191,"Yemeye hazır gıdalar (hazır pizza, börek, çorba vb.)",0.2643
+01192,"Bebek mamaları",0.0877
+01193,"Tuz, çeşniler ve soslar",0.1317
+01194,"Baharatlar, yemeklerde kullanılan otlar ve tohumlar",0.1755
+01199,"Başka yerde sınıflandırılmamış diğer gıda ürünleri",0.0694
+01210,"Meyve ve sebze suları",0.1832
+01220,"Kahve",0.3373
+01230,"Çay ve demlenerek hazırlanan diğer bitkisel ürünler",0.7050
+01250,"Maden suları ve kaynak suları",0.5954
+01260,"Meşrubatlar",0.5195
+02110,"İçkiler ve likörler",0.2781
+02121,"Şarap, üzümden",0.0478
+02130,"Biralar",0.2718
+02301,"Sigaralar",2.1572
+03121,"Erkek ve erkek çocuk giysileri",3.0621
+03122,"Kadın ve kız çocuk giysileri",3.1893
+03123,"Bebek giysileri (0-2 yaş)",0.1409
+03124,"Okul üniformaları",0.1181
+03131,"Diğer giyim eşyaları",0.1945
+03141,"Giyim eşyalarının temizlenmesi",0.0154
+03142,"Giyim eşyalarının onarımı, tadilatı, dikimi ve kiralanması",0.0755
+03211,"Erkek ayakkabıları",0.5265
+03212,"Kadın ayakkabıları",0.4054
+03213,"Bebek ve çocuk ayakkabıları",0.1761
+04110,"Kiracılar tarafından ödenen gerçek kira",6.7638
+04311,"Konutun bakım ve onarımı için malzemeler",0.3482
+04320,"Konutun bakım, onarım ve güvenlik hizmetleri",0.4497
+04411,"Su (şebeke suyu)",0.6621
+04510,"Elektrik",1.2737
+04521,"Doğalgaz ve ilgili abonelik ücretleri",1.0818
+04522,"Tüpgaz (ev tüpü)",0.3227
+04541,"Kömür, kömür briketi ve turba",0.3455
+04542,"Yakacak odun, peletler ve briketler dahil",0.1545
+05111,"Ev mobilyaları",2.6236
+05114,"Mefruşat, halılar ve kilimler",0.3726
+05211,"Döşemelik kumaşlar ve perdeler",0.2310
+05212,"Yatak takımları ve yatak olarak kullanılan eşyalar",0.2841
+05213,"Masa ve banyo tekstili",0.0539
+05219,"Diğer ev tekstilleri",0.1160
+05311,"Elektrikli büyük mutfak eşyaları",0.6798
+05312,"Çamaşır makineleri ve kurutma makineleri",0.3793
+05313,"Isıtıcılar, klimalar",0.3188
+05314,"Temizlik ekipmanları (elektrik süpürgesi vb.)",0.2202
+05321,"Yiyecek pişirme ve işlemede kullanılan küçük aletler",0.0875
+05322,"İçecek hazırlamada kullanılan küçük aletler",0.0502
+05329,"Diğer küçük ev aletleri",0.0534
+05330,"Ev aletlerinin onarımı, kurulumu ve kiralanması",0.1525
+05401,"Cam, kristal, seramik, porselen ve çin porseleni eşyalar",0.3239
+05402,"Çatal bıçak takımları ve gümüş çatal bıçak takımları",0.0586
+05403,"Mutfak gereçleri ve eşyaları",0.3980
+05522,"Çeşitli hırdavat malzemeleri ve aksesuarlar (pil, ampul vb.)",0.1770
+05611,"Ev temizlik ve bakım ürünleri",0.8402
+05619,"Diğer dayanıklı olmayan ev eşyaları",0.1986
+05629,"Diğer hanehalkı hizmetleri",0.3008
+06111,"İlaçlar, aşılar ve diğer eczacılık ürünleri",0.6872
+06131,"Görmeye yardımcı ürünler",0.2232
+06133,"Hareket ve günlük yaşam için yardımcı ürünler",0.0932
+06229,"Diğer ayaktan ağız ve diş tedavi hizmetleri",0.5978
+06231,"Ayaktan tedavi edici ve rehabilite edici hizmetler",0.3988
+06310,"Yatarak tedavi edici ve rehabilite edici hizmetler",0.7222
+06410,"Tanısal görüntüleme hizmetleri ve medikal (tıbbi) laboratuvar hizmetleri",0.0699
+07111,"Birinci el motorlu taşıtlar",4.5857
+07120,"Motosikletler",0.4769
+07130,"Bisikletler",0.0553
+07211,"Lastikler",0.1836
+07212,"Kişisel ulaşım araçlarının parçaları",0.1124
+07213,"Kişisel ulaşım araçlarının aksesuarları",0.0624
+07221,"Motorin (Mazot)",1.3919
+07222,"Benzin",1.2364
+07223,"Kişisel ulaşım araçları için diğer yakıtlar",0.5801
+07224,"Yağlar",0.0207
+07230,"Kişisel ulaşım araçlarının bakım ve onarımı",0.9917
+07242,"Geçiş ücretleri",0.0343
+07243,"Sürücü kursları, araç muayene, emisyon ölçüm ücreti vb. hizmetler",0.1900
+07244,"Kişisel ulaşım araçlarının sürücüsüz olarak kiralanması",0.0723
+07311,"Tren ile yolcu taşımacılığı",0.0984
+07312,"Metro ve tramvay ile yolcu taşımacılığı",0.0167
+07321,"Otobüs ile yolcu taşımacılığı",3.6534
+07322,"Taksi ve sürücüsü ile birlikte kiralanmış taşıtlarla yolcu taşımacılığı",0.6625
+07323,"Okul servisleri",0.7890
+07331,"Hava yolu ile yurt içi yolcu taşımacılığı",0.5863
+07332,"Hava yolu ile yurt dışı yolcu taşımacılığı",0.2874
+07340,"Deniz ve iç sularda yolcu taşımacılığı",0.0483
+07412,"Kurye ve paket/koli dağıtım hizmetleri",0.0412
+07491,"Nakliye ve depolama hizmetleri",0.4338
+07492,"Malların dağıtım ücretleri (kurye, paket servis vb.)",0.0064
+08120,"Mobil telefon ve ekipmanları",0.8738
+08131,"Bilgisayarlar, diz üstü bilgisayarlar ve tablet bilgisayarlar",0.1808
+08132,"Bilgisayar çevre birimleri ve sarf malzemeleri",0.0176
+08140,"Ses ve görüntü alma, kaydetme ve çoğaltma ekipmanları",0.2583
+08191,"Diğer bilgi ve iletişim ekipmanları",0.0372
+08192,"Diğer bilgi ve iletişim aksesuarları",0.1089
+08320,"Mobil iletişim hizmetleri",1.1465
+08330,"İnternet erişim hizmetleri",0.3395
+08350,"Bilgi ve iletişim ekipmanlarının onarımı ve kiralanması",0.0479
+08392,"Görsel-işitsel içeriklerin aboneliği, kiralanması ve çevrim içi yayın hizmetleri",0.0930
+09211,"Video oyunu bilgisayarları, oyun konsolları, oyun uygulamaları ve yazılımları",0.0385
+09212,"Diğer oyunlar, oyuncaklar ve hobiler",0.1962
+09221,"Spor ekipmanları",0.1598
+09322,"Ev hayvanları ve diğer evcil hayvanlar için ürünler",0.4846
+09450,"Veterinerlik ve ev hayvanları için diğer hizmetler",0.2784
+09461,"Eğlence ve dinlence hizmetleri",0.3765
+09462,"Spor faaliyetlerine katılım",1.2034
+09470,"Şans oyunları",0.0715
+09610,"Sinema, tiyatro ve konser salonlarında verilen hizmetler",0.1849
+09690,"Diğer kültürel hizmetler",0.2419
+09711,"Eğitsel kitaplar ve ders kitapları",0.2436
+09719,"Diğer kitaplar",0.0965
+09740,"Kırtasiye ve çizim malzemeleri",0.1713
+09800,"Paket turlar ve tatiller",0.5912
+10101,"Okul öncesi eğitim",0.2398
+10102,"İlkokul eğitimi (temel eğitim)",0.4586
+10200,"Ortaöğretim eğitimi (ortaokul ve lise)",0.5479
+10400,"Yükseköğretim eğitimi",0.7752
+11111,"Lokantalar, kafeler ve benzerleri, tam sunum hizmeti verenler",7.5339
+11112,"Lokantalar, kafeler ve benzerleri, sınırlı sunum hizmeti verenler",0.3766
+11121,"Üniversitelerin, okulların ve kreşlerin kafeteryaları ve kantinleri",0.5270
+11201,"Otel, motel, pansiyon ve benzeri yerlerdeki konaklama hizmetleri",2.5896
+11203,"Yatılı okullar, üniversiteler ve diğer eğitim kurumlarındaki konaklama hizmetleri",0.1078
+12120,"Sağlık sigortası",0.0282
+12130,"Konut sigortası",0.0458
+12141,"Özel taşımacılık sigortası",0.3542
+12220,"Mevduat kabul eden kuruluşlara yapılan doğrudan ödemeler",0.4834
+12291,"Havale ücretleri",0.1624
+13111,"Kişisel bakıma yönelik elektrikli aletler",0.0640
+13120,"Kişisel bakıma yönelik diğer aletler, malzemeler ve ürünler",1.2227
+13131,"Kuaförlük hizmetleri",0.3928
+13132,"Kişisel bakım hizmetleri",0.1925
+13211,"Mücevherat ve kol saatleri",0.4489
+13291,"Başka yerde sınıflandırılmamış seyahat eşyaları, bebekler için malzemeler ve diğer kişisel eşyalar",0.6451
+13301,"Çocuk bakım hizmetleri",0.3517
+13902,"Dini hizmetler",0.4022
+13909,"Başka yerde sınıflandırılmamış diğer hizmetler",0.7737

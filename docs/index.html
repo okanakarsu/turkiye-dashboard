@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Türkiye inflation dashboard | Okan Akarsu</title>
+<style>
+:root{--ink:#16242b;--soft:#5b6970;--rule:#dcdfdc;--cream:#f9f7f1;--teal:#356b84;--cool:#1f7a9e;--warm:#c26a1f;--grey:#c9c9c2}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:15px/1.55 Arial,Helvetica,sans-serif}
+h1,h2,h3,p{margin:0}button{font:inherit;cursor:pointer}[hidden]{display:none!important}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.mast{background:var(--cream);border-bottom:1px solid var(--rule);padding:30px 0 26px;text-align:center}
+h1{font:bold 25px/1.3 Georgia,serif;letter-spacing:.24em;text-transform:uppercase;margin-right:-.24em}
+.mast p{color:var(--soft);margin-top:8px}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:22px 0 0}
+.tabs button{background:#fff;color:var(--teal);border:1px solid var(--teal);padding:9px 17px;font-family:Georgia,serif}
+.tabs button[aria-selected=true]{background:var(--teal);color:#fff}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--cool);outline-offset:2px}
+section{padding:28px 0 8px}
+h2{font:bold 21px/1.35 Georgia,serif;max-width:46em}h2 em{font-style:normal;color:var(--teal)}
+.lead{color:var(--soft);max-width:72ch;margin-top:7px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin:20px 0 6px;padding:10px 0;border-top:1px solid var(--teal);border-bottom:1px solid var(--rule)}
+.seg{display:flex;align-items:center;flex-wrap:wrap;gap:2px;font-size:13px}.seg span{color:var(--soft);margin-right:7px}
+.seg button{border:0;background:none;color:var(--teal);padding:6px 9px}.seg button[aria-pressed=true]{background:var(--teal);color:#fff}
+.save{margin-left:auto;border:0;background:none;color:var(--teal);text-decoration:underline;font-size:13px;padding:6px 0}
+h3{font:bold 16px/1.4 Georgia,serif;margin-top:24px}.sub{color:var(--soft);font-size:13px;margin:2px 0 10px;max-width:85ch}
+.chart{position:relative;width:100%}.chart svg{display:block;width:100%;touch-action:pan-y}
+.chart text{font:12px Arial,Helvetica,sans-serif;fill:var(--soft)}.chart text.b{fill:var(--ink);font-weight:bold}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--soft);margin-top:8px}.key span{display:inline-flex;align-items:center;gap:6px}.key i{width:14px;height:11px;display:inline-block}.key i.l{height:3px}
+.tip{position:absolute;z-index:3;pointer-events:none;background:#fff;border:1px solid #b9c4c8;box-shadow:0 3px 12px #0002;padding:8px 11px;font-size:12.5px;line-height:1.5;max-width:235px}.tip b{display:block;font-size:14px}.tip div{color:var(--soft)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 26px;margin-top:20px}
+.nums div{font-size:13px;color:var(--soft)}.nums b{display:block;font:bold 27px/1.25 Georgia,serif;color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px}
+.card{display:flex;flex-direction:column;border-top:1px solid var(--teal);padding-top:16px;min-width:0}
+.card h3{margin:0 0 6px;font-size:18px}.card p{font-size:14px;color:var(--soft);margin-bottom:14px;flex:1}.card p b{color:var(--ink)}
+.card button{align-self:flex-start;margin-top:14px;background:#fff;border:1px solid var(--teal);color:var(--teal);padding:8px 14px;font-family:Georgia,serif}
+.card button:hover,.tabs button:hover{background:#eef4f6;color:var(--teal)}.tabs button[aria-selected=true]:hover{background:var(--teal);color:#fff}
+details{border-top:1px solid var(--rule);margin-top:26px;padding:12px 0;font-size:14px;color:var(--soft)}summary{color:var(--teal);cursor:pointer;font-family:Georgia,serif}details p,details ul{margin:9px 0 0;max-width:80ch}details ul{padding-left:20px}details li{margin-top:5px}details b{color:var(--ink)}
+.note{background:var(--cream);padding:10px 14px;font-size:13px;margin-top:14px}
+footer{background:var(--cream);border-top:1px solid var(--rule);margin-top:26px;padding:16px 0;font-size:12.5px;color:var(--soft)}a{color:var(--teal)}
+.only .mast,.only .tabs{display:none}
+@media(max-width:560px){.wrap{padding:0 15px}h1{font-size:19px;letter-spacing:.16em}.tabs button{padding:8px 11px;font-size:14px}h2{font-size:19px}.save{margin-left:0}}
+.fred{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:13px;color:var(--soft)}
+.quick{display:flex}.quick button{border:0;border-right:1px solid var(--rule);background:none;color:var(--teal);padding:3px 11px}.quick button:first-child{padding-left:0}.quick button:last-child{border:0}.quick button[aria-pressed=true]{color:var(--ink);font-weight:bold;text-decoration:underline;text-underline-offset:4px}
+.fred input{font:inherit;color:var(--ink);background:#fff;border:1px solid #b9c4c8;padding:4px 7px;width:145px}
+.slide{margin-top:12px;height:46px;position:relative;touch-action:none}.slide svg{display:block;touch-action:none}.slide text{font:11px Arial,Helvetica,sans-serif;fill:var(--soft)}
+.cite{color:var(--ink)}
+.soon{color:var(--ink);font-size:14px;margin-bottom:8px}
+</style></head><body>
+<header class="mast"><div class="wrap"><h1>Türkiye inflation</h1><p>Prices, expectations, and the forces behind them, updated as official data are released.</p></div></header>
+<div class="wrap">
+<nav class="tabs" role="tablist" aria-label="Dashboards">
+<button role="tab" data-tab="overview">Overview</button><button role="tab" data-tab="prices">Prices &amp; expectations</button><button role="tab" data-tab="demand">Demand &amp; supply</button><button role="tab" data-tab="momentum">Shock momentum</button></nav>
+<main>
+<section id="overview"><div class="cards">
+<article class="card"><h3>Prices &amp; expectations</h3><p data-text="cardPrices"></p><div class="chart" data-chart="miniPrices"></div><button data-go="prices">See the heatmaps</button></article>
+<article class="card"><h3>Demand &amp; supply</h3><p data-text="cardDemand"></p><div class="chart" data-chart="miniDemand"></div><button data-go="demand">See the decomposition</button></article>
+<article class="card"><h3>Shock momentum</h3><p data-text="cardMomentum"></p><div class="chart" data-chart="miniMomentum"></div><button data-go="momentum">See the index</button></article>
+</div></section>
+
+<section id="prices" hidden><h2 data-text="pricesHead"></h2>
+<div class="bar"><div class="fred" data-fred><div class="quick" role="group" aria-label="Period"></div><label>From <input type="month" data-end="from"></label><label>to <input type="month" data-end="to"></label></div><button class="save" data-save="prices">Download data (CSV)</button></div>
+<h3>Annual inflation by spending group</h3>
+<div class="bar" style="border-top:0;margin:4px 0 8px;padding:0 0 8px"><div class="seg" data-seg="color"><span>Color shows</span></div></div>
+<p class="sub" data-text="colorNote"></p><div class="chart" data-chart="rates"></div><div class="slide" data-slide aria-hidden="true"></div>
+<h3>Expected inflation, 12 months ahead</h3>
+<div class="bar" style="border-top:0;margin:4px 0 8px;padding:0 0 8px"><div class="seg" data-seg="view"><span>Show</span></div></div>
+<p class="sub" data-text="viewNote"></p><div class="chart" data-chart="expect"></div>
+<details open><summary>Sources and definitions</summary><p><b>Annual inflation by spending group.</b> The color depends on the option chosen:</p><ul><li><b>Inflation rate:</b> the percentage change in the group’s price index from the same month a year earlier. The palest cells are under 5% and the darkest are 100% or more. The scale is the same for every group and month. A dark cell means prices rose fast, not that the group added most to overall inflation, which also depends on its share of spending.</li><li><b>Distance from normal:</b> the group’s inflation rate minus its own 2015 to 2019 average, divided by its standard deviation in those years. It shows how unusual inflation is for that group, not how high it is, so groups whose inflation was stable in 2015 to 2019 react more strongly.</li></ul><p><b>Expected inflation, 12 months ahead.</b> The figure depends on the option chosen:</p><ul><li><b>Forecast error:</b> expected inflation minus the rate that followed 12 months later. Blue means the group expected too little inflation, orange too much, and gray that it was within 3 points.</li><li><b>Against inflation then:</b> expected inflation minus the rate in the survey month. Blue means the group expected inflation to fall, orange that it expected a rise, and gray little change.</li></ul><p>Consumer prices: TurkStat index (2025=100). Expectations: the central bank’s Sectoral Inflation Expectations, covering market participants, firms and households. Both come from EVDS. The household series moves from the Consumer Tendency Survey to the Household Expectations Survey in January 2026, so levels before and after are not strictly comparable.</p></details></section>
+
+<section id="demand" hidden><h2 data-text="demandHead"></h2><p class="lead">Retail price changes are called demand-driven when price and sales volume both surprise in the same direction, and supply-driven when they surprise in opposite directions.</p>
+<div class="bar"><div class="fred" data-fred><div class="quick" role="group" aria-label="Period"></div><label>From <input type="month" data-end="from"></label><label>to <input type="month" data-end="to"></label></div><div class="seg" data-seg="rule"><span>Rule</span></div><button class="save" data-save="demand">Download data (CSV)</button></div>
+<h3>Contributions to 12-month retail inflation</h3><p class="sub" data-text="stackNote"></p><div class="chart" data-chart="stack"></div><div class="slide" data-slide aria-hidden="true"></div>
+<details open><summary>Method and sources</summary><p class="cite">Akarsu, Okan, and Emrehan Aktuğ (2025). “Decomposing supply- and demand-driven inflation in Turkey.” <i>Empirical Economics</i> 69(2), 1047–1077. <a href="https://research.sabanciuniv.edu/51974/1/Decomposing.pdf" target="_blank" rel="noopener">PDF</a> · <a href="https://doi.org/10.1007/s00181-025-02754-9" target="_blank" rel="noopener">Journal page</a></p></details></section>
+
+<section id="momentum" hidden><h2 data-text="momentumHead"></h2><p class="lead">The index is the share of the consumer basket with three upward inflation surprises in a row, minus the share with three downward surprises in a row. It runs from −1 to 1.</p>
+<div class="bar"><div class="fred" data-fred><div class="quick" role="group" aria-label="Period"></div><label>From <input type="month" data-end="from"></label><label>to <input type="month" data-end="to"></label></div><div class="seg" data-seg="window"><span>Estimation window</span></div><button class="save" data-save="momentum">Download data (CSV)</button></div>
+<p class="note" data-text="waiting" hidden></p>
+<h3>Inflation shock momentum</h3><p class="sub">Shares of the basket, and the balance between them.</p><div class="chart" data-chart="ism"></div><div class="slide" data-slide aria-hidden="true"></div>
+<h3>By spending group</h3><p class="sub">The same index within each group. Orange: upward surprises are more widespread. Blue: downward surprises are.</p><div class="chart" data-chart="ismGroups"></div>
+<details open><summary>Method and sources</summary><p class="cite">Akarsu, Okan, Tunç Bayram, and Barbaros Eriş. “Inflation Shock Momentum, Prices and Expectations in a High-Inflation Economy.” <a href="https://drive.google.com/file/d/1L65qutzymhZsUiO9ultYD0W8uDkd2Niz/view?usp=sharing" target="_blank" rel="noopener">PDF</a></p><p>Through 2025 the index uses the original paper basket of 141 items. From January 2026 it uses the current classification of 174 items with that year’s own weights.</p><p><b>What the colors mean, by spending group:</b> each cell is that group’s index in one month. Orange means upward surprises were more widespread within the group, blue means downward surprises were, and gray means they were about balanced. A stronger color means a larger imbalance. Blue does not mean that prices fell.</p></details></section>
+</main></div>
+<footer><div class="wrap"><p class="soon"><b>Update:</b> Soon, this dashboard will also include a financial conditions index (FCI) and real-time nowcasting of Türkiye’s GDP.</p><p data-text="foot"></p></div></footer>
+<script>
+const SEQ={cuts:[5,10,20,30,50,75,100],col:['#fbf3e9','#f6e3cb','#efcfa8','#e6b37c','#d99250','#c26a1f','#8f4a12','#562a08'],names:['Under 5%','5 to 10','10 to 20','20 to 30','30 to 50','50 to 75','75 to 100','100% or more']};
+const DCOL=['#123f52','#1f7a9e','#6fa9c1','#b5d0db','#ecebe6','#efcfa8','#dd9c60','#c26a1f','#733a0c'];
+const GAP=(a,b)=>({cuts:[-50,-25,-10,-3,3,10,25,50],col:DCOL,names:['50+ '+a,'25 to 50','10 to 25','3 to 10','Within 3 points','3 to 10','10 to 25','25 to 50','50+ '+b]});
+const ISMS={cuts:[-.8,-.5,-.25,-.05,.05,.25,.5,.8],col:DCOL,names:['Below −0.8','−0.8 to −0.5','−0.5 to −0.25','−0.25 to −0.05','Near zero','0.05 to 0.25','0.25 to 0.5','0.5 to 0.8','Above 0.8']};
+const SDS={cuts:[-2,-1,1,3,6,10,20],col:['#1f7a9e','#b5d0db','#ecebe6','#f3dcc0','#e6b37c','#d58a45','#b0581a','#562a08'],names:['More than 2 below','1 to 2 below','Within 1','1 to 3 above','3 to 6','6 to 10','10 to 20','More than 20 above']};
+const WARM='#c26a1f',COOL='#1f7a9e',GREY='#c9c9c2';
+const CAT=[['all','All items'],['01','Food and soft drinks'],['02','Alcohol and tobacco'],['03','Clothing and shoes'],['04','Housing and energy'],['05','Furnishings'],['06','Health'],['07','Transport'],['08','Telecoms'],['09','Recreation, culture'],['10','Education'],['11','Restaurants, hotels'],['12','Insurance, finance'],['13','Personal care, other']];
+const IG={'Services':'Services','Energy':'Energy','Food & Non-Alcoholic Beverages':'Food and soft drinks','Alcohol, Tobacco & Gold':'Alcohol, tobacco, gold','Core Goods':'Core goods'};
+const SEG={color:[['rate','Inflation rate'],['2020','Distance from normal (before 2020)']],view:[['miss','Forecast error'],['now','Against inflation then'],['level','Expected rate over time']],rule:[['sign','Sign only'],['band','With ambiguity']],window:[['120','120 months'],['60','60 months']]};
+const per={};let tab='overview';
+const st={color:'rate',view:'miss',rule:'sign',window:'120'};
+const $$=s=>[...document.querySelectorAll(s)],MON='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+const mn=m=>MON[+m.slice(5)-1]+' '+m.slice(0,4),f=(x,d=1)=>x.toFixed(d).replace('-','−'),sg=(x,d=1)=>(x>0?'+':'')+f(x,d),pc=x=>f(x)+'%';
+const bin=(s,v)=>s.col[s.cuts.filter(c=>v>=c).length];
+const cut=ms=>{const q=per[tab]||{};return ms.map((m,j)=>[m,j]).filter(([m])=>(!q.from||m>=q.from)&&(!q.to||m<=q.to));};
+const NS='http://www.w3.org/2000/svg';
+function S(p,t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.append(e);return e;}
+function H(p,t,c,txt){const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;p.append(e);return e;}
+function start(el,h,label){el.replaceChildren();const W=Math.max(200,el.clientWidth);const svg=S(el,'svg',{width:W,height:h,viewBox:`0 0 ${W} ${h}`,role:'img','aria-label':label});return[svg,W];}
+function axis(svg,ms,x,cw,y,W){let last=-99;const long=ms.length>30;ms.forEach(([m],j)=>{const w=long?28:52,px=x+j*cw;if((long?m.endsWith('-01'):j%3===0)&&px-last>=w+8&&px+w<=W+1){S(svg,'text',{x:px,y},long?m.slice(0,4):mn(m));last=px;}});}
+function key(el,items){const k=H(el,'div','key');for(const[c,n,l]of items){const s=H(k,'span');const i=H(s,'i',l?'l':'');i.style.background=c;s.append(n);}}
+function hover(el,svg,W,hit){const t=H(el,'div','tip');t.hidden=true;const cur=S(svg,'rect',{fill:'none',stroke:'#16242b','stroke-width':1.5,visibility:'hidden'});
+ const off=()=>{t.hidden=true;cur.setAttribute('visibility','hidden');};
+ const go=e=>{const b=svg.getBoundingClientRect(),r=hit(e.clientX-b.left,e.clientY-b.top);if(!r)return off();
+  for(const k of['x','y','width','height'])cur.setAttribute(k,r[k]);cur.setAttribute('visibility','visible');t.replaceChildren();r.lines.forEach((l,i)=>H(t,i?'div':'b','',l));t.hidden=false;
+  const x=r.x+r.width+12;t.style.left=Math.max(0,x+t.offsetWidth>W?r.x-t.offsetWidth-12:x)+'px';t.style.top=(r.tip??r.y+r.height+6)+'px';};
+ svg.addEventListener('pointermove',go);svg.addEventListener('pointerdown',go);svg.addEventListener('pointerleave',off);}
+function heat(el,o){const n=o.rows.length,rh=o.rh||(n>8?23:30),mini=o.mini,h=n*rh+(mini?18:24),[svg,W]=start(el,h,o.label);
+ const L=mini?0:W<560?118:158,cw=(W-L)/o.ms.length,g=cw>7?1.5:0;
+ o.rows.forEach((r,i)=>{const y=i*rh;if(!mini)S(svg,'text',{x:0,y:y+rh/2+4,class:r.bold?'b':''},r.name);
+  o.ms.forEach(([m,j],q)=>{const c=r.color(j);if(c)S(svg,'rect',{x:L+q*cw,y:y+1,width:cw-g+(g?0:.4),height:rh-(r.bold?4:2),fill:c});});});
+ const blank=o.ms.filter(([,j])=>o.rows.every(r=>!r.color(j))).length;
+ if(blank){const x=W-blank*cw;S(svg,'rect',{x:x+1,y:2,width:Math.max(1,blank*cw-2),height:n*rh-4,fill:'#f7f7f5'});if(blank*cw>92)S(svg,'text',{x:x+blank*cw/2,y:n*rh/2+4,'text-anchor':'middle'},'Not known yet');}
+ axis(svg,o.ms,L,cw,n*rh+16,W);if(o.key)key(el,o.key);
+ if(!mini)hover(el,svg,W,(x,y)=>{const q=Math.floor((x-L)/cw),i=Math.floor(y/rh);if(q<0||q>=o.ms.length||i<0||i>=n)return;const l=o.rows[i].tip(o.ms[q][1],o.ms[q][0]);return l&&{x:L+q*cw,y:i*rh+1,width:Math.max(cw,3),height:rh-2,lines:l};});}
+function bars(el,o){const mini=o.mini,h=mini?130:o.h||290,[svg,W]=start(el,h,o.label),L=mini?0:38,T=8,B=h-22;
+ const up=o.ms.map(([,j])=>o.parts.reduce((s,p)=>s+Math.max(0,p.v(j)),0)),dn=o.ms.map(([,j])=>o.parts.reduce((s,p)=>s+Math.min(0,p.v(j)),0));
+ let hi=Math.max(...up,0),lo=Math.min(...dn,0);const step=o.step||[1,2,5,10,20,25,50].find(s=>(hi-lo)/s<=6);hi=o.dom?o.dom[1]:Math.ceil(hi/step)*step;lo=o.dom?o.dom[0]:lo>-step/4?Math.min(lo,0):Math.floor(lo/step)*step;
+ const Y=v=>T+(hi-v)/(hi-lo)*(B-T),cw=(W-L)/o.ms.length,g=cw>5?1.5:0;
+ for(let v=Math.ceil(lo/step-1e-9)*step;v<=hi+1e-9;v+=step){v=Math.round(v*100)/100;if(!mini||!v)S(svg,'line',{x1:L,x2:W,y1:Y(v),y2:Y(v),stroke:v?'#e4e6e3':'#8c979b'});if(!mini)S(svg,'text',{x:L-7,y:Y(v)+4,'text-anchor':'end'},f(v,step<1?1:0));}
+ o.ms.forEach(([,j],q)=>{let a=0,b=0;for(const p of o.parts){const v=p.v(j);if(!v)continue;const y0=v>0?a:b,y1=y0+v;if(v>0)a=y1;else b=y1;S(svg,'rect',{x:L+q*cw,y:Math.min(Y(y0),Y(y1)),width:cw-g+(g?0:.4),height:Math.abs(Y(y1)-Y(y0)),fill:p.c});}});
+ if(o.line){let d='';o.ms.forEach(([,j],q)=>{d+=(q?'L':'M')+(L+(q+.5)*cw).toFixed(1)+' '+Y(o.line(j)).toFixed(1);});S(svg,'path',{d,fill:'none',stroke:'#16242b','stroke-width':mini?1.5:2,'stroke-linejoin':'round'});}
+ axis(svg,o.ms,L,cw,h-4,W);if(o.key)key(el,o.key);
+ if(!mini)hover(el,svg,W,x=>{const q=Math.floor((x-L)/cw);if(q<0||q>=o.ms.length)return;return{x:L+q*cw,y:T,width:Math.max(cw,3),height:B-T,tip:T+6,lines:o.tip(o.ms[q][1],o.ms[q][0])};});}
+
+function lines(el,o){const h=290,[svg,W]=start(el,h,o.label),L=38,T=8,B=h-22,n=o.ms.length,X=q=>L+(n>1?q/(n-1):.5)*(W-L-6);
+ const all=o.series.flatMap(s=>o.ms.map(([,j])=>s.v(j))).filter(v=>v!=null),step=[2,5,10,20,25].find(s=>Math.max(...all)/s<=6)||25,hi=Math.ceil(Math.max(...all)/step)*step,Y=v=>T+(hi-v)/hi*(B-T);
+ for(let v=0;v<=hi;v+=step){S(svg,'line',{x1:L,x2:W,y1:Y(v),y2:Y(v),stroke:v?'#e4e6e3':'#8c979b'});S(svg,'text',{x:L-7,y:Y(v)+4,'text-anchor':'end'},v+'%');}
+ for(const s of o.series){let d='',on=0;o.ms.forEach(([,j],q)=>{const v=s.v(j);if(v==null){on=0;return;}d+=(on?'L':'M')+X(q).toFixed(1)+' '+Y(v).toFixed(1);on=1;});S(svg,'path',{d,fill:'none',stroke:s.c,'stroke-width':2,'stroke-linejoin':'round',...(s.dash?{'stroke-dasharray':'5 4'}:{})});}
+ axis(svg,o.ms,L,(W-L-6)/Math.max(1,n-1),h-4,W);
+ const k=H(el,'div','key');for(const s of o.series){const x=H(k,'span'),i=H(x,'i','l');i.style.width='20px';i.style.background=s.dash?`repeating-linear-gradient(90deg,${s.c} 0 5px,transparent 5px 8px)`:s.c;x.append(s.n);}
+ hover(el,svg,W,x=>{const q=Math.round((x-L)/(W-L-6)*(n-1));if(q<0||q>=n)return;const[m,j]=o.ms[q];return{x:X(q)-.5,y:T,width:1,height:B-T,tip:T+6,lines:[mn(m),...o.series.map(s=>s.n+': '+(s.v(j)==null?'no data':pc(s.v(j))))]};});}
+
+function run(D){
+ const P=D.prices,E=D.expectations,pi=new Map(P.months.map((m,j)=>[m,P.rates.all[j]])),last=a=>a[a.length-1];
+ const nx=m=>(+m.slice(0,4)+1)+m.slice(4),dm=()=>D.demand[st.rule],im=()=>D.momentum[st.window];
+ const seqKey=SEQ.col.map((c,i)=>[c,SEQ.names[i]]),recent=(ms,n)=>ms.map((m,j)=>[m,j]).slice(-n);
+ const who={markets:'Markets',firms:'Firms',households:'Households'};
+ const eVal=(g,j,v)=>{const x=E[g][j],m=E.months[j],b=v==='miss'?pi.get(nx(m)):pi.get(m);return x==null||b==null?null:x-b;};
+ const BASE=()=>'2015 to 2019';
+ const NORM=Object.fromEntries(['2020'].map(end=>[end,Object.fromEntries(CAT.map(([k])=>{const a=P.rates[k].filter((x,j)=>x!=null&&P.months[j]<end),m=a.reduce((s,x)=>s+x,0)/a.length;return[k,{m,s:Math.sqrt(a.reduce((s,x)=>s+(x-m)**2,0)/(a.length-1))}];}))]));
+ const sd=(k,j)=>P.rates[k][j]==null?null:(P.rates[k][j]-NORM[st.color][k].m)/NORM[st.color][k].s;
+ const C={
+  rates:el=>{const z=st.color!=='rate',s=z?SDS:SEQ;heat(el,{ms:cut(P.months),label:'Annual inflation by month for 13 spending groups'+(z?', in standard deviations from the '+BASE()+' average':''),key:s.col.map((c,i)=>[c,s.names[i]]),rows:CAT.map(([k,name],i)=>({name,bold:!i,color:j=>P.rates[k][j]==null?null:bin(s,z?sd(k,j):P.rates[k][j]),tip:(j,m)=>P.rates[k][j]==null?null:[pc(P.rates[k][j]),name,mn(m),...(z?[f(Math.abs(sd(k,j)))+' standard deviations '+(sd(k,j)<0?'below':'above')+' normal','Normal ('+BASE()+' average): '+pc(NORM[st.color][k].m)]:[])]}))});},
+  expect:el=>{const v=st.view;if(v==='level')return lines(el,{ms:cut(E.months),label:'Expected inflation 12 months ahead for markets, firms and households, with actual annual inflation',series:[...Object.keys(who).map((g,i)=>({n:who[g],c:['#1a7fa8',WARM,'#8c1d4f'][i],v:j=>E[g][j]})),{n:'Actual inflation',c:'#16242b',dash:1,v:j=>pi.get(E.months[j])??null}]});const s=v==='miss'?GAP('too low','too high'):GAP('lower','higher');
+   heat(el,{ms:cut(E.months),rh:32,label:'Expectations by month for markets, firms and households',key:s.col.map((c,i)=>[c,s.names[i]]),rows:Object.keys(who).map(g=>({name:who[g],color:j=>{const x=eVal(g,j,v);return x==null?null:bin(s,x);},tip:(j,m)=>{const x=eVal(g,j,v);if(E[g][j]==null)return null;const l=[x==null?'Not known yet':sg(x)+' points',who[g]+', surveyed '+mn(m),'Expected: '+pc(E[g][j])];if(pi.get(m)!=null)l.push('Inflation then: '+pc(pi.get(m)));if(pi.get(nx(m))!=null)l.push('12 months later: '+pc(pi.get(nx(m))));return l;}}))});},
+  stack:el=>{const d=dm(),b=st.rule==='band';bars(el,{ms:cut(d.months),label:'Demand-driven and supply-driven contributions to 12-month retail inflation',parts:[{v:j=>d.dem[j],c:WARM},...(b?[{v:j=>d.amb[j],c:GREY}]:[]),{v:j=>d.sup[j],c:COOL}],key:[[WARM,'Demand-driven'],...(b?[[GREY,'Ambiguous']]:[]),[COOL,'Supply-driven']],tip:(j,m)=>[mn(m),'Demand-driven: '+f(d.dem[j])+' points',...(b?['Ambiguous: '+f(d.amb[j])+' points']:[]),'Supply-driven: '+f(d.sup[j])+' points']});},
+  ism:el=>{const d=im();bars(el,{ms:cut(d.months),dom:[-1,1],step:.5,label:'Inflation shock momentum index with positive and negative shares',parts:[{v:j=>d.pos[j],c:'#e6b37c'},{v:j=>-d.neg[j],c:'#8dbccf'}],line:j=>d.ism[j],key:[['#e6b37c','Share with upward surprises'],['#8dbccf','Share with downward surprises'],['#16242b','Index',1]],tip:(j,m)=>['Index '+f(d.ism[j],2),mn(m),'Upward surprises: '+pc(100*d.pos[j]),'Downward surprises: '+pc(100*d.neg[j])]});},
+  ismGroups:el=>{const d=im();heat(el,{ms:cut(d.months),rh:26,label:'Momentum index by month for five spending groups',key:ISMS.col.map((c,i)=>[c,ISMS.names[i]]),rows:Object.keys(IG).map(g=>({name:IG[g],color:j=>d.groups[g][j]==null?null:bin(ISMS,d.groups[g][j]),tip:(j,m)=>d.groups[g][j]==null?null:['Index '+f(d.groups[g][j],2),IG[g],mn(m)]}))});},
+  miniPrices:el=>heat(el,{mini:1,rh:8,ms:recent(P.months,72),label:'Inflation heatmap, last six years',rows:CAT.map(([k],i)=>({bold:0,color:j=>P.rates[k][j]==null?null:bin(SEQ,P.rates[k][j])}))}),
+  miniDemand:el=>{const d=D.demand.sign;bars(el,{mini:1,ms:recent(d.months,72),label:'Demand and supply contributions, last six years',parts:[{v:j=>d.dem[j],c:WARM},{v:j=>d.sup[j],c:COOL}]});},
+  miniMomentum:el=>{const d=D.momentum['120'];bars(el,{mini:1,ms:recent(d.months,72),dom:[-1,1],step:.5,label:'Momentum index, last six years',parts:[{v:j=>d.pos[j],c:'#e6b37c'},{v:j=>-d.neg[j],c:'#8dbccf'}],line:j=>d.ism[j]});}};
+ const ex=()=>`markets ${pc(last(E.markets))}, firms ${pc(last(E.firms))} and households ${pc(last(E.households))}`;
+ const lead=d=>{const a=last(d.dem),b=last(d.sup);return Math.abs(a-b)<1?'Demand and supply contributed about equally':(a>b?'Demand':'Supply')+' was the larger force';};
+ const dir=x=>x>.05?'Upward surprises are more widespread than downward ones':x<-.05?'Downward surprises are more widespread than upward ones':'Upward and downward surprises are about balanced';
+ const T={
+  cardPrices:()=>`Annual inflation was ${pc(last(P.rates.all))} in ${mn(last(P.months))}. For a year ahead, ${ex()}.`,
+  cardDemand:()=>{const d=D.demand.sign;return`${lead(d)} in the year to ${mn(last(d.months))}: ${f(last(d.dem))} points from demand and ${f(last(d.sup))} from supply.`;},
+  cardMomentum:()=>{const d=D.momentum['120'];return`The index was ${f(last(d.ism),2)} in ${mn(last(d.months))}. ${dir(last(d.ism))}.`;},
+  pricesHead:()=>`Inflation was ${pc(last(P.rates.all))} in ${mn(last(P.months))}. For a year ahead, the ${mn(last(E.months))} surveys show markets expecting ${ex().replace('markets ','')}.`,
+  demandHead:()=>{const d=dm();return`${lead(d)} in the year to ${mn(last(d.months))}: ${f(last(d.dem))} points from demand and ${f(last(d.sup))} from supply.`;},
+  stackNote:()=>'Percentage points, seven retail sectors.'+(st.rule==='band'?' Ambiguous months are those where the price or the volume surprise is too small to classify (within 0.1 standard deviations).':''),
+  momentumHead:()=>{const d=im();return`${dir(last(d.ism))}: the index was ${f(last(d.ism),2)} in ${mn(last(d.months))}.`;},
+  colorNote:()=>st.color!=='rate'?'Each cell is one group in one month. The color is how far its annual inflation was from its own '+BASE()+' average, in standard deviations. Orange: higher than normal for that group. Blue: lower.':'Each cell is one group in one month. The color is its annual inflation rate: the darker the cell, the faster prices rose over the previous 12 months.',
+  viewNote:()=>({miss:'Expected inflation minus actual inflation 12 months later, in percentage points. Blue: expected too little inflation. Orange: too much. The latest 12 surveys are blank until the outcome is known.',now:'Expected inflation minus inflation in the survey month, in percentage points. Blue: the group expected inflation to fall. Orange: to rise.',level:'The annual inflation rate each group expected 12 months ahead, by month of the survey, with actual annual inflation in the same month.'})[st.view],
+  waiting:()=>D.momentum.waiting.length?`The index is paused at ${mn(last(im().months))} until the ${D.momentum.waiting[0]} basket weights are added.`:'',
+  foot:()=>`Latest data: consumer prices ${mn(D.latest.prices)}, expectations ${mn(D.latest.expectations)}, retail ${mn(D.latest.demand)}. Sources: TurkStat and the Central Bank of the Republic of Türkiye (EVDS); calculations by the authors. The analysis and conclusions are those of the author and do not indicate concurrence by the Central Bank of the Republic of Türkiye.`};
+ T.cardPrices=()=>`Annual inflation was ${pc(last(P.rates.all))} in ${mn(last(P.months))}. For a year ahead, ${ex().replace('markets','markets expect')}.`;
+ const draw=()=>{$$('[data-text]').forEach(e=>{const t=T[e.dataset.text]();e.textContent=t;if(e.classList.contains('note'))e.hidden=!t;});$$('[data-chart]').forEach(e=>{if(e.offsetParent!==null)C[e.dataset.chart](e);});$$('[data-slide]').forEach(e=>{if(e.offsetParent!==null)slider(e);});};
+ $$('[data-seg]').forEach(b=>SEG[b.dataset.seg].forEach(([v,n])=>{const x=H(b,'button','',n);x.type='button';x.dataset.k=b.dataset.seg;x.dataset.v=v;x.onclick=()=>{st[x.dataset.k]=v;press();period();draw();};}));
+ const full=()=>({prices:P.months,demand:D.demand.sign.months,momentum:im().months})[tab],track=()=>({prices:P.rates.all,demand:D.demand.sign.dem.map((x,j)=>x+D.demand.sign.sup[j]),momentum:im().ism})[tab];
+ const QUICK=[['1Y',12],['5Y',60],['10Y',120],['Max',0]];
+ const span=()=>{const a=full(),q=per[tab]||{},i=q.from?a.findIndex(m=>m>=q.from):0,k=q.to?a.filter(m=>m<=q.to).length-1:a.length-1;return[Math.max(0,i),Math.max(0,k)];};
+ const setSpan=(i,k)=>{const a=full();per[tab]={from:i<=0?null:a[i],to:k>=a.length-1?null:a[k]};period();draw();};
+ const period=()=>{if(tab==='overview')return;const a=full(),[i,k]=span(),box=document.getElementById(tab);
+  box.querySelectorAll('.quick button').forEach(b=>{const n=+b.dataset.n;b.setAttribute('aria-pressed',k===a.length-1&&(n&&n<a.length?i===a.length-n:!n&&i===0));});
+  box.querySelectorAll('[data-end]').forEach(e=>{e.min=a[0];e.max=last(a);e.value=a[e.dataset.end==='from'?i:k];});};
+ $$('.quick').forEach(q=>QUICK.forEach(([n,c])=>{const b=H(q,'button','',n);b.type='button';b.dataset.n=c;b.onclick=()=>{const a=full();setSpan(c?Math.max(0,a.length-c):0,a.length-1);};}));
+ $$('[data-end]').forEach(e=>e.onchange=()=>{const a=full(),[i,k]=span(),v=e.value;if(!/^\d{4}-\d{2}$/.test(v))return period();const f0=e.dataset.end==='from';let x=f0?a.findIndex(m=>m>=v):a.filter(m=>m<=v).length-1;if(x<0)x=f0?a.length-3:2;f0?setSpan(Math.min(x,k-2),k):setSpan(i,Math.max(x,i+2));});
+ let drag=null;
+ const slider=el=>{const a=full(),y=track(),W=Math.max(200,el.clientWidth),hh=30,X=i=>i/(a.length-1)*(W-12)+6,lo=Math.min(0,...y),hi=Math.max(...y),Y=v=>hh-2-(v-lo)/(hi-lo)*(hh-5);
+  el.replaceChildren();const svg=S(el,'svg',{width:W,height:46});S(svg,'rect',{x:6,y:0,width:W-12,height:hh,fill:'#f3f4f1'});
+  S(svg,'path',{d:'M'+X(0)+' '+Y(0)+y.map((v,i)=>'L'+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('')+'L'+X(a.length-1)+' '+Y(0)+'Z',fill:'#b7cdd6'});
+  axis(svg,a.map((m,i)=>[m,i]),6,(W-12)/a.length,43,W);
+  const[i,k]=span();S(svg,'rect',{x:6,y:0,width:X(i)-6,height:hh,fill:'#fff',opacity:.65});S(svg,'rect',{x:X(k),y:0,width:W-6-X(k),height:hh,fill:'#fff',opacity:.65});
+  S(svg,'rect',{x:X(i),y:.5,width:X(k)-X(i),height:hh-1,fill:'transparent',stroke:'#356b84',style:'cursor:grab'});
+  for(const z of[i,k])S(svg,'rect',{x:X(z)-5,y:4,width:10,height:hh-8,rx:2,fill:'#356b84',style:'cursor:ew-resize'});};
+ $$('[data-slide]').forEach(el=>{const at=e=>{const b=el.getBoundingClientRect(),n=full().length;return Math.max(0,Math.min(n-1,Math.round((e.clientX-b.left-6)/(b.width-12)*(n-1))));};
+  el.addEventListener('pointerdown',e=>{const[i,k]=span(),x=at(e),px=(el.clientWidth-12)/(full().length-1),di=Math.abs(x-i)*px,dk=Math.abs(x-k)*px;drag={i,k,x,how:Math.min(di,dk)<14?(di<dk||(di===dk&&x<i)?'i':'k'):x>i&&x<k?'pan':x<i?'i':'k'};el.setPointerCapture(e.pointerId);e.preventDefault();});
+  el.addEventListener('pointermove',e=>{if(!drag)return;const x=at(e),n=full().length,w=drag.k-drag.i;if(drag.how==='i')setSpan(Math.min(x,drag.k-2),drag.k);else if(drag.how==='k')setSpan(drag.i,Math.max(x,drag.i+2));else{const s=Math.max(0,Math.min(n-1-w,drag.i+x-drag.x));setSpan(s,s+w);}});
+  for(const ev of['pointerup','pointercancel'])el.addEventListener(ev,()=>{drag=null;});});
+ const press=()=>$$('[data-k]').forEach(b=>b.setAttribute('aria-pressed',st[b.dataset.k]===b.dataset.v));
+ const only=new URLSearchParams(location.search).get('only'),tabs=['overview','prices','demand','momentum'];
+ const show=(t,push)=>{if(!tabs.includes(t))t='overview';tab=t;$$('main section').forEach(s=>s.hidden=s.id!==t);$$('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));if(push)try{history.replaceState(null,'','#'+t);}catch(e){}period();draw();};
+ $$('[data-tab],[data-go]').forEach(b=>b.onclick=()=>{show(b.dataset.tab||b.dataset.go,1);window.scrollTo(0,0);});
+ // Downloads hold exactly what is on screen: the chosen period and options, nothing else.
+ const r2=x=>x==null?null:Math.round(x*100)/100;
+ const CSV={prices:()=>{const v=st.view,tag={miss:'forecast error (points)',now:'expected minus inflation then (points)',level:'expected 12 months ahead (%)'}[v];
+   return[['month',...CAT.map(c=>c[1]+(st.color!=='rate'?' (standard deviations from '+BASE()+' average)':' (annual %)')),...Object.values(who).map(w=>w+' '+tag)],...cut(P.months).map(([m,j])=>{const e=E.months.indexOf(m);return[m,...CAT.map(([k])=>st.color!=='rate'?r2(sd(k,j)):P.rates[k][j]),...Object.keys(who).map(g=>e<0?null:r2(v==='level'?E[g][e]:eVal(g,e,v)))];})];},
+  demand:()=>{const d=dm(),b=st.rule==='band';return[['month','Demand-driven (points)',...(b?['Ambiguous (points)']:[]),'Supply-driven (points)'],...cut(d.months).map(([m,j])=>[m,d.dem[j],...(b?[d.amb[j]]:[]),d.sup[j]])];},
+  momentum:()=>{const d=im();return[['month','Index','Share with upward surprises','Share with downward surprises',...Object.values(IG).map(g=>g+' index')],...cut(d.months).map(([m,j])=>[m,d.ism[j],d.pos[j],d.neg[j],...Object.keys(IG).map(g=>d.groups[g][j])])];}};
+ $$('[data-save]').forEach(b=>b.onclick=()=>{const k=b.dataset.save,t=CSV[k]().map(r=>r.map(x=>x==null?'':/[,"]/.test(x)?'"'+String(x).replace(/"/g,'""')+'"':x).join(',')).join('\r\n'),u=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'})),a=document.createElement('a');a.href=u;a.download=`turkiye-${k}-${t.split('\r\n')[1].split(',')[0]}-to-${t.split('\r\n').pop().split(',')[0]}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);});
+ if(only)document.body.classList.add('only');press();show(only||location.hash.slice(1));
+ let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;draw();}});
+}
+(window.DATA?Promise.resolve(window.DATA):fetch('data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json();})).then(run).catch(e=>{console.error(e);document.querySelector('main').textContent='The dashboard data could not be loaded. Please try again later.';});
+</script></body></html>
